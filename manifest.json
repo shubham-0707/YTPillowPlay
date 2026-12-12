@@ -1,16 +1,17 @@
 {
   "manifest_version": 3,
   "name": "YTPlay",
-  "description": "Keyboard shortcuts & voice search for YouTube Music. Arrow keys to seek/skip/volume, M for mic.",
-  "version": "3.0.0",
+  "description": "Keyboard shortcuts, voice search, and synced lyrics for YouTube Music, with Song and Video support.",
+  "version": "3.0.3",
   "permissions": [],
   "host_permissions": [
-    "https://translate.googleapis.com/*"
+    "https://translate.googleapis.com/*",
+    "https://lrclib.net/*"
   ],
   "content_scripts": [
     {
       "matches": ["*://music.youtube.com/*"],
-      "js": ["content.js"],
+      "js": ["lyrics-core.js", "content.js"],
       "run_at": "document_idle"
     }
   ],
